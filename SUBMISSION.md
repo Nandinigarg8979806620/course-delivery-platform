@@ -4,7 +4,7 @@ Fill this in and commit it. This is the first file we open.
 
 ## Links
 
-- **GitHub repository:** <public repo URL — create after review>
+- **GitHub repository:** https://github.com/Nandinigarg8979806620/course-delivery-platform
 - **Live application:** <deployed URL — deploy after review>
 
 ## Notes for the reviewer
