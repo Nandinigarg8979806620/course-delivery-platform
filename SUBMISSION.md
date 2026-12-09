@@ -5,11 +5,11 @@ Fill this in and commit it. This is the first file we open.
 ## Links
 
 - **GitHub repository:** https://github.com/Nandinigarg8979806620/course-delivery-platform
-- **Live application:** <deployed URL — deploy after review>
+- **Live application:** https://course-delivery-platform.onrender.com
 
 ## Notes for the reviewer
 
-This submission is prepared for deployment but has not been pushed or hosted yet. The application uses a local JSON persistent store for self-contained evaluation; use a persistent disk or migrate the store to Postgres/Supabase before a multi-instance deployment.
+Deployed on Render's free web-service plan. The service may spin down after inactivity, so its first request can take 50 seconds or more. The application uses a local JSON persistent store for self-contained evaluation; Render's free tier has no persistent disk, so data can reset when the instance restarts. Use a persistent disk or migrate the store to Postgres/Supabase before a multi-instance deployment.
 
 ## Demo credentials
 
