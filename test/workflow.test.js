@@ -39,6 +39,9 @@ test('enforces role access, course states, bulk results, filtering, and CSV expo
   assert.deepEqual(bulk.body.results.map(r=>r.status), ['enrolled','unknown','already_enrolled']);
   const filtered = await request('/api/courses?category=Quality&status=published&page=1', {cookie:instructor});
   assert.ok(filtered.body.items.some(course => course.id === id));
+  assert.equal((await request(`/api/courses/${id}/enroll`, {method:'POST',cookie:learner,body:{}})).status, 201);
+  const mine = await request('/api/courses?mine=1&page=1', {cookie:learner});
+  assert.ok(mine.body.items.some(course => course.id === id));
   const csv = await request(`/api/courses/${id}/progress.csv`, {cookie:instructor});
   assert.equal(csv.status, 200); assert.match(csv.body, /nora@courseflow\.test/);
   assert.equal((await request(`/api/courses/${id}/archive`, {method:'POST',cookie:instructor,body:{}})).body.course.status, 'archived');
