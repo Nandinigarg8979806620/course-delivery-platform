@@ -25,7 +25,7 @@ Deployed on Render's free web-service plan. The service may spin down after inac
 | Frontend | Vanilla JavaScript, CSS | Lightweight responsive UI with no build step |
 | Backend | Node.js built-in HTTP server | One same-origin deployable service |
 | Database | JSON persistent store | Self-contained local demo with documented SQL migration path |
-| Hosting | Not deployed | Suggested: Render/Railway with persistent disk, or replace store with Supabase then deploy |
+| Hosting | Render free web service | Public Node deployment; free tier sleeps and has ephemeral disk |
 
 ## Goal checklist
 
