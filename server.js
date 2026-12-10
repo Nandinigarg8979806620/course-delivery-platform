@@ -4,7 +4,7 @@ import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { extname, join, normalize } from 'node:path';
 
 const port = Number(process.env.PORT || 3000);
-const root = process.cwd(), dataDir = join(root, 'data'), dbFile = join(dataDir, 'store.json');
+const root = process.cwd(), dataDir = process.env.DATA_DIR || join(root, 'data'), dbFile = join(dataDir, 'store.json');
 const sessions = new Map();
 const passwordHash = value => { const salt=randomBytes(16).toString('hex'); return `scrypt$${salt}$${scryptSync(value,salt,64).toString('hex')}`; };
 const verifyPassword = (stored,value) => { const [scheme,salt,digest]=String(stored).split('$'); if(scheme!=='scrypt'||!salt||!digest)return false; return safeEqual(digest,scryptSync(value,salt,64).toString('hex')); };

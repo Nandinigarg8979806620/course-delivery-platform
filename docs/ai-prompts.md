@@ -42,10 +42,16 @@ The completed documentation files.
 
 I did not claim that browser or live-host testing happened because the development sandbox could not bind localhost for runtime requests.
 
-## <What you were trying to achieve>
+## Audit and regression coverage
 
 ### Prompt
 
-### What you got
+“Evaluate the deployed application against every mandatory goal, test the real API where possible, and fix demonstrated gaps rather than merely describing them.”
 
-### What you corrected
+### What I got
+
+The audit identified missing category/instructor controls and pagination in the catalogue UI, a missing per-course dashboard breakdown, weak SHA-256 password storage, and incomplete deployment metadata.
+
+### What I corrected
+
+I replaced password storage with salted `scrypt`, enabled secure cookies under HTTPS, added server validation for empty updates, added the missing catalogue and dashboard controls, and introduced a Node regression test. The first test run could not connect to an isolated loopback server because the sandbox blocked sockets; I reran the same suite with local socket permission and it passed.
